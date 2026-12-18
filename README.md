@@ -1,6 +1,6 @@
 # Alba
 
-Alba es una aplicación web de chat que ofrece orientación y apoyo inicial a personas que enfrentan situaciones de acoso en el trabajo o en la escuela. Funciona como la cara visible de un asistente de IA: el usuario escribe en una interfaz sencilla y recibe respuestas generadas por un agente que consulta documentos de referencia, como material legal y protocolos.
+Alba es una aplicación web de chat que ofrece orientación y apoyo inicial a personas que enfrentan situaciones de acoso en el trabajo. Funciona como la cara visible de un asistente de IA: el usuario escribe en una interfaz sencilla y recibe respuestas generadas por un agente que consulta documentos de referencia, como material legal y protocolos.
 
 ## Cómo funciona
 
