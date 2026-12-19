@@ -5,7 +5,9 @@ out/
 *.tsbuildinfo
 .env*
 !.env.example
+!n8n/.env.example
 .vercel/
 chat-verificado.png
 n8n/agente-publicado.png
 n8n/evaluations/
+tmp/pdfs/

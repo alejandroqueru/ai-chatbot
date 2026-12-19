@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useChat } from '@/hooks/use-chat';
 import { serializeHistory } from '@/lib/chat-storage';
+import { REPORT_REQUEST } from '@/lib/report';
 import { Composer } from './composer';
 import { AlbaMark, Icon } from './icon';
 import { MessageList } from './message-list';
@@ -116,6 +117,10 @@ export function ChatWorkspace() {
             </div>
           )}
           <Composer
+            onReportRequest={() => {
+              setDraft(REPORT_REQUEST);
+              document.getElementById('message')?.focus();
+            }}
             compact={Boolean(chat.active?.messages.length)}
             value={draft}
             onChange={setDraft}

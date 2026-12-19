@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react';
 
 const paths = {
+  report: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h6',
   asterisk: 'M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
   plus: 'M12 5v14M5 12h14',

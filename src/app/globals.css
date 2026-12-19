@@ -955,3 +955,417 @@ textarea:focus-visible {
 .composer-area--compact .disclaimer {
   margin-top: 10px;
 }
+
+.composer-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+.report-trigger,
+.report-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d9ddcc;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #e8eadd;
+  color: #535e45;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.report-trigger {
+  background: #f9f9f3;
+  padding: 8px 12px;
+}
+.report-trigger:hover,
+.report-button:hover {
+  background: #dfe5d1;
+}
+.report-trigger svg,
+.report-button svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+.report-card {
+  border: 1px solid #dce0d1;
+  border-radius: 16px;
+  padding: 24px;
+  background: #f7f8f0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.report-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #536142;
+}
+.report-card p {
+  margin: 12px 0;
+}
+.report-notice {
+  color: #697453;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.report-dialog {
+  width: min(960px, 94vw);
+  max-height: 92svh;
+  padding: 0;
+  border: 1px solid #dce0d1;
+  border-radius: 20px;
+  background: #fdfdfb;
+  color: #343830;
+  box-shadow: 0 24px 100px #1a3d3640;
+}
+.report-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.report-dialog::backdrop {
+  background: #24332270;
+  backdrop-filter: blur(4px);
+}
+.report-dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+  border-bottom: 1px solid #e4e7db;
+}
+.report-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: #7d896c;
+}
+.report-dialog h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.35rem;
+  margin: 6px 0 0;
+  font-weight: 500;
+}
+.report-dialog-content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 28px 24px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.report-privacy {
+  font-size: 0.8rem;
+  color: #777e6e;
+}
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 22px 0;
+}
+.report-field > span {
+  font-size: 0.8rem;
+  color: #777e6e;
+}
+.report-field textarea {
+  height: auto;
+  min-height: 100px;
+  max-height: none;
+  padding: 12px;
+  border: 1px solid #dce0d1;
+  border-radius: 10px;
+  background: #fffefb;
+  font-size: 1rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+.report-review {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: 0.85rem;
+}
+.report-review input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 4px 0 0;
+  accent-color: #7e8b65;
+}
+.report-dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid #e4e7db;
+}
+.report-button--quiet {
+  background: transparent;
+}
+.report-button:disabled {
+  cursor: default;
+}
+.report-download-error {
+  color: #82765b;
+}
+
+@media (max-width: 760px) {
+  .report-dialog-heading,
+  .report-dialog-actions {
+    padding: 16px;
+  }
+  .report-dialog-content {
+    padding: 0 16px 20px;
+  }
+  .report-card {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 761px) {
+  :root {
+    font-size: 22px;
+  }
+  #app {
+    padding: 3vh 3vw 1.5vh;
+  }
+
+  .workspace {
+    width: 70vw;
+    max-width: none;
+    max-height: none;
+    height: 88vh;
+    border-radius: 1.5rem;
+  }
+  .sidebar {
+    width: clamp(16.25rem, 22vw, 19.375rem);
+    padding: 2rem 1.375rem 1.375rem;
+  }
+  .brand {
+    font-size: 2.375rem;
+    margin-bottom: 2.25rem;
+  }
+  .brand-mark {
+    font-size: 2.5rem;
+  }
+  .icon-button {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+  .new-chat {
+    font-size: 1rem;
+    padding: 0.9375rem 0.75rem;
+    gap: 0.625rem;
+  }
+  .new-chat svg,
+  .search svg,
+  .history-select svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+  }
+  .search {
+    margin: 1.5rem 0.375rem 2rem;
+    gap: 0.625rem;
+  }
+  .search input,
+  .history-select,
+  .history-empty,
+  .profile strong {
+    font-size: 1rem;
+  }
+  .search kbd {
+    font-size: 1rem;
+  }
+  .history-heading,
+  .history-group {
+    font-size: 0.8125rem;
+  }
+  .history-count {
+    min-width: 1.25rem;
+    height: 1.4375rem;
+  }
+  .history-tools .icon-button {
+    width: 1.75rem;
+    height: 1.875rem;
+  }
+  .history-tools svg {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+  .history-select {
+    padding: 0.875rem 0.5625rem;
+    gap: 0.6875rem;
+  }
+  .delete-chat {
+    width: 1.875rem;
+  }
+  .delete-chat svg {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+  .history-empty small,
+  .profile div > span {
+    font-size: 0.875rem;
+  }
+  .profile {
+    padding-top: 1.375rem;
+    gap: 0.75rem;
+  }
+  .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.0625rem;
+  }
+  .profile-flower {
+    font-size: 1.625rem;
+  }
+  header {
+    height: clamp(76px, 9vh, 110px);
+    padding: 0 2.375rem;
+  }
+  .header-title {
+    font-size: 1.0625rem;
+    max-width: 20rem;
+  }
+  .header-subtitle {
+    font-size: 1rem;
+  }
+  .welcome {
+    max-width: 58.75rem;
+    padding: 1rem 1.5rem;
+    flex-shrink: 0;
+  }
+  .hero-symbol {
+    font-size: clamp(72px, 8vh, 120px);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2.125rem, 3vw, 3.25rem);
+    margin-bottom: 0.75rem;
+  }
+  .welcome p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .suggestions {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .suggestions button {
+    font-size: 0.9375rem;
+    padding: 0.55rem 0.75rem;
+    gap: 0.625rem;
+  }
+  .suggestions svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+  }
+  .suggestion-arrow {
+    font-size: 1rem;
+  }
+  .composer-area {
+    max-width: 60rem;
+    padding: 0 2.375rem 1.875rem;
+  }
+  #composer {
+    padding: 0.65rem 0.85rem;
+    border-radius: 1.125rem;
+  }
+  textarea {
+    font-size: 1rem;
+    min-height: 2rem;
+  }
+  .composer-label {
+    font-size: 0.9375rem;
+    gap: 0.5625rem;
+  }
+  .composer-label svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .enter-hint {
+    font-size: 0.875rem;
+  }
+  .send {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6875rem;
+  }
+  .send svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  .disclaimer {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-top: 1.125rem;
+  }
+  footer {
+    height: clamp(54px, 6vh, 76px);
+    margin: 0 2.375rem;
+    font-size: 0.8125rem;
+  }
+  footer > span:last-child {
+    font-size: 0.9375rem;
+  }
+  .footer-star {
+    font-size: 1.4375rem;
+  }
+  .outside-note {
+    font-size: 0.875rem;
+    margin-top: 1.25rem;
+  }
+  .messages {
+    max-width: 60rem;
+    padding: 2.375rem;
+  }
+  .message {
+    gap: 1rem;
+    margin-bottom: 2.125rem;
+  }
+  .message-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.75rem;
+  }
+  .user .message-avatar {
+    font-size: 1rem;
+  }
+  .message-author {
+    font-size: 1rem;
+  }
+  .message-author > span {
+    font-size: 0.75rem;
+  }
+  .message-text {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3,
+  .markdown h4 {
+    font-size: 1.25rem;
+  }
+  .message-error {
+    margin-left: 3.25rem;
+    font-size: 1.0625rem;
+  }
+  .message-error button,
+  .storage-error {
+    font-size: 0.9375rem;
+  }
+  .composer-area--compact {
+    padding-bottom: 1rem;
+  }
+  .composer-area--compact #composer {
+    padding: 0.75rem 0.875rem 0.75rem 1.375rem;
+  }
+  .composer-area--compact textarea {
+    min-height: 2.625rem;
+  }
+}

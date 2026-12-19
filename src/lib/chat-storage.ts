@@ -1,4 +1,5 @@
 import type { Conversation, Message, MessageRole } from './chat-types';
+import { isReportEnvelope, REPORT_HISTORY_PLACEHOLDER } from './report';
 
 export const STORAGE_KEY = 'alba.chats';
 export const ACTIVE_CONVERSATION_KEY = 'alba.active-conversation';
@@ -72,4 +73,15 @@ export const parseConversations = (raw: string | null): Conversation[] => {
 };
 
 export const serializeHistory = (conversations: Conversation[]): string =>
-  JSON.stringify(conversations, null, 2);
+  JSON.stringify(
+    conversations.map((conversation) => ({
+      ...conversation,
+      messages: conversation.messages.map((message) =>
+        message.role === 'assistant' && isReportEnvelope(message.content)
+          ? { ...message, content: REPORT_HISTORY_PLACEHOLDER }
+          : message,
+      ),
+    })),
+    null,
+    2,
+  );

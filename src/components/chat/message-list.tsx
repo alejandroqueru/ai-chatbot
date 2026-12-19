@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import Markdown from 'react-markdown';
 import type { Message } from '@/lib/chat-types';
 import { AlbaMark } from './icon';
+import { parseReport } from '@/lib/report';
+import { ReportCard } from './report-card';
 
 interface MessageListProps {
   messages: Message[];
@@ -28,40 +30,49 @@ export function MessageList({
       aria-label="Mensajes de la conversación"
       aria-live="polite"
     >
-      {messages.map((message) => (
-        <article key={message.id} className={`message ${message.role}`}>
-          <div className="message-avatar" aria-hidden="true">
-            {message.role === 'user' ? 'T' : <AlbaMark />}
-          </div>
-          <div className="message-body">
-            <div className="message-author">
-              {message.role === 'user' ? 'Tú' : 'Alba'}
-              {message.demo && <span>DEMO</span>}
+      {messages.map((message) => {
+        const report =
+          message.role === 'assistant' ? parseReport(message.content) : null;
+        return (
+          <article key={message.id} className={`message ${message.role}`}>
+            <div className="message-avatar" aria-hidden="true">
+              {message.role === 'user' ? 'T' : <AlbaMark />}
             </div>
-            <div
-              className={`message-text ${message.role === 'assistant' ? 'markdown' : ''}`}
-            >
-              {message.role === 'assistant' ? (
-                <Markdown
-                  skipHtml
-                  components={{
-                    a: ({ children, href }) => (
-                      <a href={href} target="_blank" rel="noopener noreferrer">
-                        {children}
-                      </a>
-                    ),
-                    img: () => null,
-                  }}
-                >
-                  {message.content}
-                </Markdown>
-              ) : (
-                message.content
-              )}
+            <div className="message-body">
+              <div className="message-author">
+                {message.role === 'user' ? 'Tú' : 'Alba'}
+                {message.demo && <span>DEMO</span>}
+              </div>
+              <div
+                className={`message-text ${message.role === 'assistant' ? 'markdown' : ''}`}
+              >
+                {message.role === 'assistant' ? (
+                  <Markdown
+                    skipHtml
+                    components={{
+                      a: ({ children, href }) => (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {children}
+                        </a>
+                      ),
+                      img: () => null,
+                    }}
+                  >
+                    {report ? '' : message.content}
+                  </Markdown>
+                ) : (
+                  message.content
+                )}
+              </div>
+              {report && <ReportCard report={report} />}
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
       {pending && (
         <div className="message assistant">
           <div className="message-avatar" aria-hidden="true">

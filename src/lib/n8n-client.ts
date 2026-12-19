@@ -1,4 +1,5 @@
 import type { Message } from './chat-types';
+import { isReportEnvelope, parseReport } from './report';
 
 const REPLY_KEYS = ['output', 'reply', 'text', 'message', 'response'] as const;
 
@@ -90,5 +91,11 @@ export const requestReply = async ({
   if (belongsToOtherSession(data, conversationId)) {
     throw new Error(ERRORS.sessionMismatch);
   }
-  return parseReply(data);
+  const reply = parseReply(data);
+  if (isReportEnvelope(reply) && !parseReport(reply)) {
+    throw new Error(
+      'No pudimos preparar un reporte válido. Puedes volver a intentarlo; no se descargó ningún archivo.',
+    );
+  }
+  return reply;
 };

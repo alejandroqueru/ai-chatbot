@@ -7,6 +7,7 @@ interface ComposerProps {
   onSend: () => void;
   disabled: boolean;
   compact: boolean;
+  onReportRequest: () => void;
 }
 
 export function Composer({
@@ -15,6 +16,7 @@ export function Composer({
   onSend,
   disabled,
   compact,
+  onReportRequest,
 }: ComposerProps) {
   const input = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -25,6 +27,16 @@ export function Composer({
 
   return (
     <div className={`composer-area${compact ? ' composer-area--compact' : ''}`}>
+      <div className="composer-tools">
+        <button
+          type="button"
+          className="report-trigger"
+          onClick={onReportRequest}
+          disabled={disabled}
+        >
+          <Icon name="report" /> Preparar reporte
+        </button>
+      </div>
       <form
         id="composer"
         onSubmit={(e) => {
