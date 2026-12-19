@@ -78,9 +78,17 @@ const request = async (path, { method = 'GET', body, cookie, apiKey } = {}) => {
 const waitForN8n = async () => {
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
-      const health = await fetch(`${baseUrl}/healthz`);
+      const health = await fetch(`${baseUrl}/healthz/readiness`);
       const settings = await request('/rest/settings');
-      if (health.ok && settings.ok) return settings.data?.data ?? settings.data;
+      const configuration = settings.data?.data ?? settings.data;
+      if (
+        health.ok &&
+        settings.ok &&
+        configuration &&
+        typeof configuration === 'object' &&
+        configuration.userManagement
+      )
+        return configuration;
     } catch {
       // n8n is still starting.
     }
@@ -236,11 +244,17 @@ const publishWorkflow = async (cookie, workflow) => {
 };
 
 const loadKnowledge = async () => {
-  const response = await fetch(`${baseUrl}/webhook/load-knowledge`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ source: 'setup' }),
-  });
+  let response;
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    response = await fetch(`${baseUrl}/webhook/load-knowledge`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source: 'setup' }),
+    });
+    if (response.status !== 404 || attempt === 9) break;
+    await response.text();
+    await sleep(1000);
+  }
   const text = await response.text();
   if (!response.ok) {
     throw new Error(`Knowledge load failed: ${response.status} ${text}`);

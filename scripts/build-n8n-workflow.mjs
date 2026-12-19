@@ -8,7 +8,7 @@ const systemMessage = (
 ).trim();
 
 const chatModel =
-  process.env.N8N_GEMINI_CHAT_MODEL || 'models/gemini-2.5-flash';
+  process.env.N8N_GEMINI_CHAT_MODEL || 'models/gemini-3.5-flash-lite';
 const embeddingModel =
   process.env.N8N_GEMINI_EMBEDDING_MODEL || 'models/gemini-embedding-2';
 
@@ -40,7 +40,7 @@ const workflow = {
     {
       parameters: {
         promptType: 'define',
-        text: '={{ $json.body.message }}',
+        text: '={{ JSON.stringify({ message: $json.body.message, history: $json.body.history ?? [] }) }}',
         options: {
           systemMessage,
         },
@@ -83,7 +83,7 @@ const workflow = {
         mode: 'retrieve-as-tool',
         toolName: 'harassment_knowledge_base',
         toolDescription:
-          'Busca fragmentos relevantes en los documentos de referencia sobre acoso escolar, laboral y sexual en Costa Rica. Úsala antes de responder preguntas sustantivas o cuando la persona relata una experiencia y pide un siguiente paso.',
+          'Busca fragmentos relevantes en los documentos de referencia sobre acoso laboral y hostigamiento sexual en el trabajo en Costa Rica. Úsala antes de responder preguntas sustantivas o cuando la persona relata una experiencia laboral y pide un siguiente paso.',
         memoryKey: {
           __rl: true,
           mode: 'list',
@@ -256,7 +256,13 @@ const workflow = {
     },
     'Google Gemini Chat Model': {
       ai_languageModel: [
-        [{ node: 'Harassment Support Agent', type: 'ai_languageModel', index: 0 }],
+        [
+          {
+            node: 'Harassment Support Agent',
+            type: 'ai_languageModel',
+            index: 0,
+          },
+        ],
       ],
     },
     'Conversation Memory': {
@@ -313,6 +319,10 @@ const workflow = {
   settings: {
     executionOrder: 'v1',
     callerPolicy: 'workflowsFromSameOwner',
+    saveDataSuccessExecution: 'none',
+    saveDataErrorExecution: 'none',
+    saveManualExecutions: false,
+    saveExecutionProgress: false,
   },
 };
 
