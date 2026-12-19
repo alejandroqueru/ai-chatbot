@@ -1,0 +1,5 @@
+.env
+.env.*
+evaluations
+README.md
+docker-compose.yml

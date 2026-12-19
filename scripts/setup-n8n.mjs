@@ -94,7 +94,7 @@ const waitForN8n = async () => {
     }
     await sleep(2000);
   }
-  throw new Error('n8n did not become ready on http://localhost:5678');
+  throw new Error(`n8n did not become ready on ${baseUrl}`);
 };
 
 const ensureEnvFile = async () => {
@@ -284,15 +284,18 @@ if (!env.GEMINI_API_KEY) {
 run('node', ['scripts/build-n8n-workflow.mjs'], {
   env: { ...process.env, ...env },
 });
-run('docker', [
-  'compose',
-  '-f',
-  'n8n/docker-compose.yml',
-  '--env-file',
-  'n8n/.env',
-  'up',
-  '-d',
-]);
+const skipDocker = process.env.N8N_SKIP_DOCKER === '1';
+if (!skipDocker) {
+  run('docker', [
+    'compose',
+    '-f',
+    'n8n/docker-compose.yml',
+    '--env-file',
+    'n8n/.env',
+    'up',
+    '-d',
+  ]);
+}
 
 const settings = await waitForN8n();
 const cookie = await ensureOwner(settings, env);
@@ -304,7 +307,9 @@ const workflow = attachCredential(
 const saved = await upsertWorkflow(cookie, workflow);
 await publishWorkflow(cookie, saved);
 await loadKnowledge();
-await writeFrontendEnv();
+if (!skipDocker) {
+  await writeFrontendEnv();
+}
 
 console.log(`n8n editor: ${baseUrl}`);
 console.log(`Webhook: ${baseUrl}/webhook/harassment-chatbot`);

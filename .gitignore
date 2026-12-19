@@ -12,3 +12,5 @@ n8n/agente-publicado.png
 n8n/evaluations/
 tmp/pdfs/
 .vercel
+.railway
+n8n/.railway
